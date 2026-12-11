@@ -5,7 +5,7 @@ html {
 }
 
 body {
-    font-family:  'Arial';
+    font-family: 'Inter', sans-serif;
 }
 
 .shadow {
@@ -81,7 +81,7 @@ body {
 	.about-image {
 		position: relative;
 		aspect-ratio: 16/9;
-		object-cover: cover;
+		accent-color: cover;
 		background: #010f1f;
 		overflow: hidden;
 		left: 25%;
@@ -216,28 +216,32 @@ body {
 		padding-top: 8%;
 	}
 
-	.card {
-		padding: 5px;
+	.card-img {
+		height: 30vh;
+		width: 100%;
 	}
 
-	.card-img:hover {
-		transform: scale(1.1);
+	.card-img:hover,
+	.card-img2:hover {
+		transform: scale(0.9);
 		filter: blur(1px);
 	}
 
-	.project-image {
-		margin-top: 0%;
-	}
+	
 
 	.card-2 {
 		font-size: 1.4rem;
 		padding: 1%;
 	}
 
-	.project-url2 {
+	.project-card2 {
+		height: auto;
+	}
+
+	/* .project-url2 {
 		bottom: 4%;
 		left: 4%;
-	}
+	} */
 }
 
 @media (max-width: 375px) {

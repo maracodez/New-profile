@@ -79,31 +79,25 @@ const Page = () => {
                 <motion.button
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
-                    onClick={toggleVoice}
-                    className="fixed bottom-6 right-8 z-50 flex items-center gap-2 bg-[#8b5cf6] text-black text-4xl p-3 rounded-full shadow-md cursor-pointer"
-                >
-                    <motion.div
-                        animate={ 
-                            isSpeaking
-                            ? {
-                                rotate: 300,
-                                scale: [1, 1.80, 1]
-                            }
-                            : {
-                                scale: 1,
-                            }
+                    animate={
+                        isSpeaking
+                        ? {
+                            rotate: 360,
                         }
-                        transition={{
-                            rotate: {
-                                duration: 12,
-                                repeat: Infinity,
-                                ease: "linear",
-                            },
-                        }}
-                        className='absolute w-28 h-28 rounded-full bg-[conic-gradient(from_180deg, #42e8ff, #8b5cf6, #d946ef, #42e8ff)] blur-xl opacity-80'
-                    />
-                     
-                    <div className='absolute w-18 h-18 rounded-full bg-gradient-to-br from-[#d946ef] to-pink-300'/>
+                        : {
+                            rotate: 0,
+                        }
+                    }
+                    transition={{
+                        rotate: {
+                            duration: 12,
+                            repeat: isSpeaking ? Infinity : 0,
+                            ease: "linear",
+                        },
+                    }}
+                    onClick={toggleVoice}
+                    className="fixed bottom-6 right-8 z-50 rounded-full p-[5px] bg-[conic-gradient(from_180deg,_#42e8ff,_#8b5cf6,_#d946ef,_#42e8ff)] shadow-md cursor-pointer "
+                >
                     <motion.div
                         animate={
                             isSpeaking
@@ -115,8 +109,9 @@ const Page = () => {
                             }
                         }
                         transition={{
-                            duration: 1.8,
-                            repeat: Infinity,
+                            duration: 0.9,
+                            repeat: isSpeaking ? Infinity : 0,
+                            repeatType: "mirror",
                         }}
                         className='relative flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-[#241c62] to-blue-300 text-white shadow-[0_0_30px_rgba(0,0,0,0.4)]'
                     >
@@ -127,7 +122,7 @@ const Page = () => {
                          ) : (
                             <FiMicOff 
                                 title="Listen to Portfolio"
-                                className="text-gray-500"
+                                className="text-gray-800"
                             />
                         )}
                     </motion.div>
